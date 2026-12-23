@@ -1,0 +1,28 @@
+# Собирает Nedra.ipa без подписи на Mac от GitHub. Свой Mac не нужен.
+name: Сборка iOS
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  ipa:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Сборка
+        run: |
+          xcodebuild -project ios/Nedra.xcodeproj -scheme Nedra -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: Упаковка
+        run: |
+          mkdir Payload
+          cp -R build/Build/Products/Release-iphoneos/Nedra.app Payload/
+          zip -qry Nedra.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Nedra-ipa
+          path: Nedra.ipa
+          if-no-files-found: error

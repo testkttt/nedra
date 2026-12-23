@@ -1,0 +1,52 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+/* Begin PBXBuildFile section */
+		4E4544524100000000000001 = {isa = PBXBuildFile; fileRef = 4E4544524100000000000002; };
+		4E4544524100000000000003 = {isa = PBXBuildFile; fileRef = 4E4544524100000000000004; };
+		4E4544524100000000000005 = {isa = PBXBuildFile; fileRef = 4E4544524100000000000006; };
+/* End PBXBuildFile section */
+/* Begin PBXFileReference section */
+		4E4544524100000000000007 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Nedra.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4E4544524100000000000002 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = App.swift; sourceTree = "<group>"; };
+		4E4544524100000000000004 = {isa = PBXFileReference; lastKnownFileType = text.html; path = nedra.html; sourceTree = "<group>"; };
+		4E4544524100000000000006 = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		4E4544524100000000000008 = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+/* Begin PBXFrameworksBuildPhase section */
+		4E4544524100000000000009 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = ( ); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+/* Begin PBXGroup section */
+		4E454452410000000000000A = {isa = PBXGroup; children = ( 4E454452410000000000000B, 4E454452410000000000000C, ); sourceTree = "<group>"; };
+		4E454452410000000000000B = {isa = PBXGroup; children = ( 4E4544524100000000000002, 4E4544524100000000000004, 4E4544524100000000000006, 4E4544524100000000000008, ); path = Nedra; sourceTree = "<group>"; };
+		4E454452410000000000000C = {isa = PBXGroup; children = ( 4E4544524100000000000007, ); name = Products; sourceTree = "<group>"; };
+/* End PBXGroup section */
+/* Begin PBXNativeTarget section */
+		4E454452410000000000000D = {isa = PBXNativeTarget; buildConfigurationList = 4E454452410000000000000E; buildPhases = ( 4E454452410000000000000F, 4E4544524100000000000009, 4E4544524100000000000010, ); buildRules = ( ); dependencies = ( ); name = Nedra; productName = Nedra; productReference = 4E4544524100000000000007; productType = "com.apple.product-type.application"; };
+/* End PBXNativeTarget section */
+/* Begin PBXProject section */
+		4E4544524100000000000011 = {isa = PBXProject; attributes = { BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 1500; }; buildConfigurationList = 4E4544524100000000000012; compatibilityVersion = "Xcode 14.0"; developmentRegion = ru; hasScannedForEncodings = 0; knownRegions = ( ru, en, Base, ); mainGroup = 4E454452410000000000000A; productRefGroup = 4E454452410000000000000C; projectDirPath = ""; projectRoot = ""; targets = ( 4E454452410000000000000D, ); };
+/* End PBXProject section */
+/* Begin PBXResourcesBuildPhase section */
+		4E4544524100000000000010 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = ( 4E4544524100000000000003, 4E4544524100000000000005, ); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+/* Begin PBXSourcesBuildPhase section */
+		4E454452410000000000000F = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = ( 4E4544524100000000000001, ); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+/* Begin XCBuildConfiguration section */
+		4E4544524100000000000013 = {isa = XCBuildConfiguration; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; ENABLE_TESTABILITY = YES; IPHONEOS_DEPLOYMENT_TARGET = 15.0; ONLY_ACTIVE_ARCH = YES; SDKROOT = iphoneos; SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; name = Debug; };
+		4E4544524100000000000014 = {isa = XCBuildConfiguration; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ENABLE_MODULES = YES; IPHONEOS_DEPLOYMENT_TARGET = 15.0; SDKROOT = iphoneos; SWIFT_COMPILATION_MODE = wholemodule; SWIFT_OPTIMIZATION_LEVEL = "-O"; VALIDATE_PRODUCT = YES; }; name = Release; };
+		4E4544524100000000000015 = {isa = XCBuildConfiguration; buildSettings = { ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = Nedra/Info.plist; LD_RUNPATH_SEARCH_PATHS = ( "$(inherited)", "@executable_path/Frameworks", ); MARKETING_VERSION = 1.3; PRODUCT_BUNDLE_IDENTIFIER = com.example.nedra; PRODUCT_NAME = Nedra; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Debug; };
+		4E4544524100000000000016 = {isa = XCBuildConfiguration; buildSettings = { ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon; CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = Nedra/Info.plist; LD_RUNPATH_SEARCH_PATHS = ( "$(inherited)", "@executable_path/Frameworks", ); MARKETING_VERSION = 1.3; PRODUCT_BUNDLE_IDENTIFIER = com.example.nedra; PRODUCT_NAME = Nedra; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2"; }; name = Release; };
+/* End XCBuildConfiguration section */
+/* Begin XCConfigurationList section */
+		4E4544524100000000000012 = {isa = XCConfigurationList; buildConfigurations = ( 4E4544524100000000000013, 4E4544524100000000000014, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		4E454452410000000000000E = {isa = XCConfigurationList; buildConfigurations = ( 4E4544524100000000000015, 4E4544524100000000000016, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+	};
+	rootObject = 4E4544524100000000000011;
+}
