@@ -20,6 +20,6 @@ const box=e=>{const r=e.getBoundingClientRect();return{x:Math.round(r.left),y:Ma
  p.money+=777;add('bow');add('potion',3);ui();save();await wait(5000);
  toggleBag(true);await wait(4000);closeBag();
  // мир пишется отдельно от отчёта: сначала он, затем отчёт в поле selftest
- r.errors=errors;const w2=JSON.parse(pack());w2.selftest=r;await window.nedraSave(JSON.stringify(w2));
+ r.errors=errors;const w2=JSON.parse(pack());w2.selftest=r;const send=window.nedraSave;window.nedraSave=()=>Promise.resolve();await send(JSON.stringify(w2)); // дальше автосохранение отчёт не затирает
 })().catch(e=>window.nedraSave(JSON.stringify({selftest:{crash:String(e&&e.stack||e)}})));
 }

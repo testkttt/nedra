@@ -2,10 +2,11 @@
 name: Сборка iOS
 on:
   push:
-    branches: [main, master]
+    branches: [main]
+    paths: ['ios/**', '.github/workflows/build.yml']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   ipa:
     runs-on: macos-latest
@@ -26,3 +27,10 @@ jobs:
           name: Nedra-ipa
           path: Nedra.ipa
           if-no-files-found: error
+      - name: Выложить в Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(grep -m1 -o 'MARKETING_VERSION = [0-9.]*' ios/Nedra.xcodeproj/project.pbxproj | grep -o '[0-9.]*$')
+          gh release view "v$V" >/dev/null 2>&1 || gh release create "v$V" --target "$GITHUB_SHA" --title "Недра $V" --notes "Nedra.ipa без подписи: установка через Sideloadly или AltStore, шаги в README.txt."
+          gh release upload "v$V" Nedra.ipa --clobber

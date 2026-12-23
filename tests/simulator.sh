@@ -29,6 +29,8 @@ run() { # имя устройства, тип, ориентация
     xcrun simctl terminate "$u" $ID || true
     [ -f "$f" ] || break
   done
+  # уменьшенные снимки в журнал, чтобы посмотреть их без скачивания
+  if [ -z "${NO_SHOTS:-}" ]; then for s in $(ls out/$tag-1-*.png | awk 'NR==2||NR==5||NR==6||NR==9||NR==11||NR==12'); do sips -Z 900 -s format jpeg -s formatOptions 55 "$s" --out /tmp/s.jpg >/dev/null; echo "SHOT $(basename "$s" .png) $(base64 -i /tmp/s.jpg | tr -d '\n')"; done; fi
   xcrun simctl shutdown "$u"; xcrun simctl delete "$u"
 }
 T=com.apple.CoreSimulator.SimDeviceType
