@@ -1,0 +1,29 @@
+# Запускает игру в симуляторах iPhone и сохраняет снимки экрана и отчёт.
+name: Проверка в симуляторе
+on:
+  push:
+    branches: [main]
+    paths: ['ios/**', 'tests/**', '.github/workflows/simulator.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulator:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Вставить самопроверку (только в эту сборку)
+        run: |
+          python3 - <<'PY'
+          p='ios/Nedra/nedra.html'; s=open(p,encoding='utf-8').read()
+          t=open('tests/ios-selftest.js',encoding='utf-8').read()
+          i=s.rindex('</body>'); open(p,'w',encoding='utf-8').write(s[:i]+'<script>\n'+t+'\n</script>\n'+s[i:])
+          PY
+      - name: Сборка и запуск
+        run: bash tests/simulator.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: simulator
+          path: out
